@@ -1,8 +1,22 @@
+// Music Spotlight: a Spotlight-style music panel for the macOS menu bar.
+// Copyright (C) 2026 Joshua Tyree
+//
+// This program is free software: you can redistribute it and/or modify it under the terms of the GNU General
+// Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+// option) any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+// implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+// for more details.
+//
+// You should have received a copy of the GNU General Public License along with this program. If not, see
+// <https://www.gnu.org/licenses/>.
+
 import AppKit
 import OSLog
 import SwiftUI
 
-private let logger = Logger(subsystem: "dev.musiccontroller", category: "app")
+private let logger = Logger(subsystem: "com.rubymatrix.MusicSpotlight", category: "app")
 
 /// The app lives in the menu bar (LSUIElement in project.yml), with no Dock icon.
 @MainActor
@@ -66,6 +80,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         menu.addItem(withTitle: "Show Music Spotlight", action: #selector(showFromMenu), keyEquivalent: "")
             .target = self
+        menu.addItem(withTitle: "About Music Spotlight", action: #selector(showAbout), keyEquivalent: "")
+            .target = self
         menu.addItem(withTitle: "Settings…", action: #selector(settingsFromMenu), keyEquivalent: ",")
             .target = self
         menu.addItem(.separator())
@@ -77,6 +93,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func showFromMenu() {
         if panel?.isVisible != true { togglePanel() }
+    }
+
+    @objc private func showAbout() {
+        let credits = NSMutableAttributedString(
+            string: "github.com/rubymatrix/music-spotlight-mac",
+            attributes: [
+                .link: URL(string: "https://github.com/rubymatrix/music-spotlight-mac") as Any,
+                .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            ])
+        credits.setAlignment(.center, range: NSRange(location: 0, length: credits.length))
+        // A menu bar app isn't active by default, so the window would open behind other apps.
+        NSApp.activate()
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
     }
 
     @objc private func settingsFromMenu() {

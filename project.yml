@@ -1,6 +1,6 @@
 name: MusicSpotlight
 options:
-  bundleIdPrefix: dev.musiccontroller
+  bundleIdPrefix: com.rubymatrix
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -21,6 +21,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true
+        LSApplicationCategoryType: public.app-category.music
+        NSHumanReadableCopyright: Copyright © 2026 Joshua Tyree. Licensed under the GNU GPL v3.
         NSAppleEventsUsageDescription: Music Spotlight controls Spotify to show what's playing and change tracks.
     entitlements:
       path: Sources/MusicSpotlight.entitlements
@@ -28,8 +30,9 @@ targets:
         com.apple.security.automation.apple-events: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.musiccontroller.MusicController
+        PRODUCT_BUNDLE_IDENTIFIER: com.rubymatrix.MusicSpotlight
         PRODUCT_NAME: Music Spotlight
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual

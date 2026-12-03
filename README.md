@@ -31,6 +31,11 @@ Playback controls work straight away. To search and see your library, connect Sp
 2. Add `musiccontroller://callback` as a redirect URI and select the Web API.
 3. Open Music Spotlight's Settings, paste the app's Client ID and sign in.
 
+## License
+
+Copyright © 2026 Joshua Tyree. Music Spotlight is free software under the
+[GNU General Public License v3.0](LICENSE).
+
 ## More
 
 - [docs/DESIGN.md](docs/DESIGN.md): how the app works and why.
