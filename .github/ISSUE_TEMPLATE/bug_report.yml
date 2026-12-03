@@ -1,0 +1,78 @@
+name: Bug report
+description: Something in Music Spotlight is broken or not working as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please [search open issues](../issues) first in case someone already has.
+
+        **Security problem?** Don't open an issue. Report it privately (see the link on the "New issue" page).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect instead?
+      placeholder: I clicked play and nothing happened. I expected the track to start.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      description: As few steps as you can. If you don't know, say what you were doing when it happened.
+      placeholder: |
+        1. Open the app
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: macOS version
+      placeholder: "macOS 26.1 on Apple silicon"
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Music Spotlight version
+      description: If you built it yourself, paste the commit (`git rev-parse --short HEAD`).
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Optional, but often the fastest way to find the problem. Paste anything the app printed when the
+        bug happened.
+
+        Logs can include personal details. Look them over and remove anything
+        you don't want public. They should never contain passwords or tokens. If you see one, remove it and
+        tell us.
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, screen recordings, or anything you think might help.

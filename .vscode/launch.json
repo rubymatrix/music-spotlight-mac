@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Starts the app with scripts/run.sh, then attaches. Launching it from the debugger
+      // instead makes macOS treat VS Code as the app asking for permissions, which blocks
+      // controlling Spotify (error -1743).
+      "name": "Debug Music Spotlight",
+      "type": "lldb",
+      "request": "attach",
+      "program": "${workspaceFolder}/build/DerivedData/Build/Products/Debug/Music Spotlight.app/Contents/MacOS/Music Spotlight",
+      "preLaunchTask": "Run"
+    }
+  ]
+}
